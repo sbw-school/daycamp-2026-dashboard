@@ -247,9 +247,10 @@
         ['สรุปจำนวนผู้ตอบแยกตามห้องเรียน'],
         ['ห้องเรียน', 'จำนวน (คน)']
       ];
-      for (let i = 1; i <= 20; i++) {
-        const key = `ม.2/${String(i).padStart(2, '0')}`;
-        statData.push([`ม.2/${i}`, roomMap[key] || 0]);
+     for (let i = 1; i <= 20; i++) {
+        const key = `ม.2/${i}`;
+        statData.push([key, (roomMap[key] || 0) + (roomMap[`ม.2/${String(i).padStart(2, '0')}`] || 0)]);
+      }
       }
       const wsStat = XLSX.utils.aoa_to_sheet(statData);
       wsStat['!cols'] = [{ wch: 28 }, { wch: 14 }];
@@ -323,10 +324,11 @@
       const roomData = [];
       const roomMap = {};
       rows.forEach(r => { roomMap[r.classroom] = (roomMap[r.classroom] || 0) + 1; });
-      for (let i = 1; i <= 20; i++) {
-        const key = `ม.2/${String(i).padStart(2, '0')}`;
+     for (let i = 1; i <= 20; i++) {
+        const key = `ม.2/${i}`;
+        const oldKey = `ม.2/${String(i).padStart(2, '0')}`;
         roomLabels.push(`2/${i}`);
-        roomData.push(roomMap[key] || 0);
+        roomData.push((roomMap[key] || 0) + (roomMap[oldKey] || 0));
       }
 
       if (roomChartInst) roomChartInst.destroy();
